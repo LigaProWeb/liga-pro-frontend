@@ -2,42 +2,148 @@ import { Button } from "@/components/ui/button";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_#f5f1e8,_#ebe4d4_45%,_#ddd1bb_100%)] px-6 py-10 text-stone-950">
-      <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-5xl flex-col justify-between rounded-[32px] border border-stone-900/10 bg-white/80 p-8 shadow-[0_24px_80px_rgba(52,38,18,0.12)] backdrop-blur md:p-12">
-        <div className="space-y-4">
-          <p className="text-sm font-medium uppercase tracking-[0.3em] text-stone-600">
-            Liga Amateur Pro
-          </p>
-          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-6xl">
-            Next.js + Tailwind v4 + shadcn/ui quedaron listos como base técnica.
-          </h1>
-          <p className="max-w-2xl text-base leading-7 text-stone-700 md:text-lg">
-            Esta pantalla no modela todavía el dominio del proyecto. Solo valida
-            que el frontend quedó inicializado con el stack pedido y con
-            componentes reutilizables listos para crecer.
-          </p>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-[1.5fr_1fr]">
-          <section className="rounded-[24px] border border-stone-900/10 bg-stone-50 p-6">
-            <p className="text-sm font-medium text-stone-500">Stack activo</p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Button>shadcn/ui operativo</Button>
-              <Button variant="outline">App Router</Button>
-              <Button variant="secondary">TypeScript</Button>
+    <main className="min-h-screen bg-background">
+      {/* Top bar */}
+      <header className="border-b border-border bg-surface">
+        <div
+          className="mx-auto flex items-center justify-between px-6 py-4"
+          style={{ maxWidth: "var(--container-max)" }}
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center bg-foreground text-background">
+              <span className="text-label">LP</span>
             </div>
-          </section>
-          <section className="rounded-[24px] border border-stone-900/10 bg-stone-950 p-6 text-stone-50">
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-stone-400">
-              Siguiente paso sugerido
-            </p>
-            <p className="mt-3 text-sm leading-6 text-stone-200">
-              Construir auth, layout de dashboard y primeras pantallas de
-              torneos, equipos y partidos sobre esta base.
-            </p>
-          </section>
+            <div>
+              <p className="text-label text-muted-foreground">Liga Pro</p>
+              <p className="text-sm font-bold leading-tight">
+                Sistema de Gestión de Torneos
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="sm" render={<a href="/login" />}>
+              Iniciar sesión
+            </Button>
+            <Button size="sm" render={<a href="/registro" />}>
+              Crear cuenta
+            </Button>
+          </div>
         </div>
-      </div>
+      </header>
+
+      {/* Hero */}
+      <section
+        className="mx-auto px-6 py-12"
+        style={{ maxWidth: "var(--container-max)" }}
+      >
+        <p className="text-label text-primary">Design system · pro-athletic performance</p>
+        <h1 className="mt-4 text-display max-w-6xl text-foreground">
+          Organiza ligas, eliminatorias y fases de grupos con la precisión del front
+          office.
+        </h1>
+        <p
+          className="mt-6 max-w-6xl text-muted-foreground"
+          style={{
+            fontSize: "var(--text-body-lg)",
+            lineHeight: "var(--text-body-lg--line-height)",
+            fontWeight: 500,
+          }}
+        >
+          Multi-deporte, configurable y enfocado en datos. Esta pantalla valida que los
+          tokens de marca (paleta, tipografía Montserrat, radios y spacing) ya están
+          aplicados al stack Next.js + Tailwind.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button size="lg">Crear torneo</Button>
+          <Button size="lg" variant="outline">
+            Ver demo
+          </Button>
+          <Button size="lg" variant="ghost">
+            Documentación
+          </Button>
+        </div>
+      </section>
+
+      {/* Tokens preview */}
+      <section
+        className="mx-auto px-6 pb-16"
+        style={{ maxWidth: "var(--container-max)" }}
+      >
+        <div className="grid gap-4 md:grid-cols-3">
+          <Card title="Foundation">
+            <ColorSwatch label="Primary" value="#FF6B00" bg="bg-primary" fg="text-primary-foreground" />
+            <ColorSwatch label="Foreground" value="#0A0A0A" bg="bg-foreground" fg="text-background" />
+            <ColorSwatch label="Surface" value="#FFFFFF" bg="bg-surface" fg="text-foreground" border />
+            <ColorSwatch label="Background" value="#F3F4F6" bg="bg-background" fg="text-foreground" border />
+          </Card>
+
+          <Card title="Estados">
+            <ColorSwatch label="Success" value="#2E7D32" bg="bg-success" fg="text-success-foreground" />
+            <ColorSwatch label="Warning" value="#C2410C" bg="bg-warning" fg="text-warning-foreground" />
+            <ColorSwatch label="Destructive" value="#BA1A1A" bg="bg-destructive" fg="text-destructive-foreground" />
+            <ColorSwatch label="Muted" value="#4B5563" bg="bg-muted" fg="text-muted-foreground" border />
+          </Card>
+
+          <Card title="Tipografía">
+            <p className="text-label text-muted-foreground">Label · 12 / uppercase</p>
+            <p
+              style={{
+                fontSize: "var(--text-headline-sm)",
+                lineHeight: "var(--text-headline-sm--line-height)",
+                fontWeight: 700,
+              }}
+            >
+              Headline sm — 18px
+            </p>
+            <p
+              style={{
+                fontSize: "var(--text-headline-md)",
+                lineHeight: "var(--text-headline-md--line-height)",
+                fontWeight: 700,
+              }}
+            >
+              Headline md — 24px
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Body md — 14px / 1.5 — Montserrat
+            </p>
+          </Card>
+        </div>
+      </section>
     </main>
+  );
+}
+
+function Card({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-lg border border-border bg-surface p-6">
+      <p className="text-label text-muted-foreground">{title}</p>
+      <div className="mt-4 flex flex-col gap-2">{children}</div>
+    </div>
+  );
+}
+
+function ColorSwatch({
+  label,
+  value,
+  bg,
+  fg,
+  border,
+}: {
+  label: string;
+  value: string;
+  bg: string;
+  fg: string;
+  border?: boolean;
+}) {
+  return (
+    <div
+      className={`flex items-center justify-between rounded px-3 py-2 ${bg} ${fg} ${
+        border ? "border border-border" : ""
+      }`}
+    >
+      <span className="text-label">{label}</span>
+      <span className="font-mono text-xs">{value}</span>
+    </div>
   );
 }
