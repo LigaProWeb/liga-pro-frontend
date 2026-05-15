@@ -23,7 +23,7 @@ export default function CaptainRosterPage() {
         <div>
           <p className="text-label-md text-primary">Plantel</p>
           <h1 className="text-display-lg text-on-surface">Atlético FC</h1>
-          <p className="mt-2 max-w-4xl text-body-md text-on-surface-variant">
+          <p className="mt-2 max-w-6xl text-body-md text-on-surface-variant">
             Gestiona dorsales, estado físico y disciplinario de tus jugadores.
             Los cambios se sincronizan con el torneo automáticamente.
           </p>

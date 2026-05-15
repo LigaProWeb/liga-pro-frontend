@@ -7,6 +7,7 @@ import {
   TrendingUp,
   UserCheck,
 } from "lucide-react";
+import { Stagger, StaggerItem } from "@/components/motion/fade-in";
 
 type UpcomingMatch = {
   time: string;
@@ -109,23 +110,31 @@ export default function DashboardPage() {
   return (
     <>
       {/* KPIs */}
-      <section className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Torneos activos" value="12" trend="+2" trendIcon={TrendingUp} />
-        <StatCard label="Partidos hoy" value="8" trend="Listos" trendIcon={Clock} />
-        <StatCard
-          label="Equipos registrados"
-          value="144"
-          trend="+12%"
-          trendIcon={TrendingUp}
-        />
-        <StatCard
-          label="Sanciones pendientes"
-          value="3"
-          trend="Revisar"
-          trendIcon={AlertTriangle}
-          variant="error"
-        />
-      </section>
+      <Stagger className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <StaggerItem>
+          <StatCard label="Torneos activos" value="12" trend="+2" trendIcon={TrendingUp} />
+        </StaggerItem>
+        <StaggerItem>
+          <StatCard label="Partidos hoy" value="8" trend="Listos" trendIcon={Clock} />
+        </StaggerItem>
+        <StaggerItem>
+          <StatCard
+            label="Equipos registrados"
+            value="144"
+            trend="+12%"
+            trendIcon={TrendingUp}
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <StatCard
+            label="Sanciones pendientes"
+            value="3"
+            trend="Revisar"
+            trendIcon={AlertTriangle}
+            variant="error"
+          />
+        </StaggerItem>
+      </Stagger>
 
       {/* Middle row */}
       <section className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-12">

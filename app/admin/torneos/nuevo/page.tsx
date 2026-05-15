@@ -28,7 +28,7 @@ export default function NewTournamentPage() {
       <header className="mb-8 flex flex-col gap-1">
         <p className="text-label-md text-primary">Nuevo torneo</p>
         <h1 className="text-display-lg text-on-surface">Configura tu torneo.</h1>
-        <p className="max-w-2xl text-body-md text-on-surface-variant">
+        <p className="max-w-6xl text-body-md text-on-surface-variant">
           En 4 pasos generamos la estructura base. Después podrás inscribir
           equipos, generar el fixture y publicar el calendario.
         </p>

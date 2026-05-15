@@ -7,6 +7,7 @@ import {
   Goal,
   LayoutDashboard,
   LogOut,
+  Repeat,
   Settings,
   Trophy,
   Users,
@@ -33,12 +34,12 @@ export function AdminSidebar({ userName, userRole }: { userName: string; userRol
 
   return (
     <nav className="fixed left-0 top-0 z-20 flex h-full w-[240px] flex-col bg-inverse-surface py-8 text-inverse-on-surface">
-      <div className="mb-8 px-4">
-        <h1 className="text-headline-md font-extrabold tracking-tight text-surface-bright">
+      <Link href="/admin/dashboard" className="mb-8 px-4">
+        <p className="text-label-md text-surface-variant">{userRole}</p>
+        <h1 className="mt-1 text-headline-md font-extrabold tracking-tight text-surface-bright">
           {userName}
         </h1>
-        <p className="text-body-md font-normal text-surface-variant">{userRole}</p>
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col gap-2">
         {navItems.map(({ label, href, icon: Icon }) => {
@@ -62,15 +63,22 @@ export function AdminSidebar({ userName, userRole }: { userName: string; userRol
       </div>
 
       <div className="mt-auto space-y-4 px-4">
-        <button
-          type="button"
-          className="w-full rounded-sm border border-transparent bg-primary-container px-4 py-2 text-button text-on-primary-container transition-all hover:border-black"
+        <Link
+          href="/admin/torneos/nuevo"
+          className="block w-full rounded-sm border border-transparent bg-primary-container px-4 py-2 text-center text-button text-on-primary-container transition-all hover:border-black"
         >
-          Nueva temporada
-        </button>
+          Crear torneo
+        </Link>
+        <Link
+          href="/seleccionar-organizacion"
+          className="flex items-center gap-4 px-4 py-2 text-surface-variant transition-colors duration-200 hover:bg-surface-variant/10 hover:text-surface-bright"
+        >
+          <Repeat className="size-5 shrink-0" />
+          <span className="text-button">Cambiar contexto</span>
+        </Link>
         <Link
           href="/login"
-          className="mt-auto flex items-center gap-4 px-4 py-2 text-surface-variant transition-colors duration-200 hover:bg-surface-variant/10 hover:text-surface-bright"
+          className="flex items-center gap-4 px-4 py-2 text-surface-variant transition-colors duration-200 hover:bg-surface-variant/10 hover:text-surface-bright"
         >
           <LogOut className="size-5 shrink-0" />
           <span className="text-button">Cerrar sesión</span>

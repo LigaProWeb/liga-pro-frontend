@@ -55,7 +55,7 @@ export default async function TournamentDetailPage({
                   ID #{id} · Apertura 2026
                 </span>
               </div>
-              <h1 className="text-display-lg max-w-2xl">
+              <h1 className="text-display-lg max-w-6xl">
                 Liga Mayor Apertura 2026
               </h1>
               <p className="max-w-6xl text-body-lg text-inverse-on-surface/70">
