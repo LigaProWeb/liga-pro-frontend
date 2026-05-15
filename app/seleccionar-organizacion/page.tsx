@@ -86,12 +86,12 @@ export default function SelectOrganizationPage() {
         </header>
 
         {/* Hero */}
-        <section className="mt-16 max-w-2xl">
+        <section className="mt-16 max-w-6xl">
           <p className="text-label-md text-primary">Paso 1 de 2</p>
-          <h1 className="mt-4 text-display-lg text-on-surface">
+          <h1 className="mt-4 max-w-6xl text-display-lg text-on-surface">
             Elige tu organización.
           </h1>
-          <p className="mt-4 text-body-lg text-on-surface-variant">
+          <p className="mt-4 max-w-6xl text-body-lg text-on-surface-variant">
             Cada organización tiene sus propios torneos, equipos y miembros.
             Selecciona una para continuar al panel.
           </p>
