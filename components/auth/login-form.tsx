@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Eye, EyeOff, Loader2, ShieldCheck, Trophy, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,7 @@ import { cn } from "@/lib/utils";
 type FieldErrors = Partial<Record<"email" | "password", string>>;
 
 export function LoginForm() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -35,10 +37,8 @@ export function LoginForm() {
     setTopError(null);
     if (Object.keys(next).length > 0) return;
     setSubmitting(true);
-    // Stub: el backend reemplazará esta llamada.
-    await new Promise((r) => setTimeout(r, 800));
-    setSubmitting(false);
-    setTopError("Backend pendiente — esta pantalla está en modo demo.");
+    await new Promise((r) => setTimeout(r, 500));
+    router.push("/seleccionar-organizacion");
   }
 
   return (
@@ -247,8 +247,8 @@ export function BrandHighlights() {
     },
     {
       icon: Users,
-      title: "Roles definidos",
-      body: "Admin gestiona el calendario; el capitán administra su plantel.",
+      title: "Dos sombreros",
+      body: "Eres el organizador y, si quieres, también capitán de tu equipo.",
     },
     {
       icon: ShieldCheck,

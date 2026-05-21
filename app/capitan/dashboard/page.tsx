@@ -10,6 +10,7 @@ import {
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Stagger, StaggerItem } from "@/components/motion/fade-in";
 
 export const metadata = { title: "Dashboard Capitán · Liga Pro" };
 
@@ -70,12 +71,12 @@ export default function CaptainDashboardPage() {
       </header>
 
       {/* KPIs */}
-      <section className="mb-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-        <KPI label="Posición" value="1°" sub="+ Líder" accent="primary" />
-        <KPI label="Puntos" value="22" sub="7G · 1E · 0D" />
-        <KPI label="Diferencia de goles" value="+15" sub="22 GF · 7 GC" accent="success" />
-        <KPI label="Próximo partido" value="Mar 13" sub="vs Real San Juan" />
-      </section>
+      <Stagger className="mb-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <StaggerItem><KPI label="Posición" value="1°" sub="+ Líder" accent="primary" /></StaggerItem>
+        <StaggerItem><KPI label="Puntos" value="22" sub="7G · 1E · 0D" /></StaggerItem>
+        <StaggerItem><KPI label="Diferencia de goles" value="+15" sub="22 GF · 7 GC" accent="success" /></StaggerItem>
+        <StaggerItem><KPI label="Próximo partido" value="Mar 13" sub="vs Real San Juan" /></StaggerItem>
+      </Stagger>
 
       {/* Próximo partido + Resultados */}
       <section className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-12">
